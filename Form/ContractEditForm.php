@@ -101,7 +101,7 @@ class ContractEditForm extends AbstractType
             'mapped' => false,
             'required' => false,
             'documentation' => [
-                'description' => 'Save even if a contract with the same name and comment exists',
+                'description' => 'Save even if a contract with the same customer, name and comment exists',
             ],
         ]);
     }

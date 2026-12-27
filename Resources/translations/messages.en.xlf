@@ -104,7 +104,7 @@
       </trans-unit>
       <trans-unit id="acd9610" resname="contracts.duplicate_warning">
         <source>contracts.duplicate_warning</source>
-        <target>A contract with the same name and comment already exists: %list%</target>
+        <target>A contract with the same customer, name and comment already exists: %list%</target>
       </trans-unit>
       <trans-unit id="32767bc" resname="Contracts">
         <source>Contracts</source>

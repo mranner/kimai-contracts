@@ -10,7 +10,7 @@ with purchase prices. One license can cover many contracts.
   text (`customer_name`); when a Kimai customer is linked and the text is empty, the
   text is filled with its name, so it survives a deletion of the customer.
 - **Due date:** last invoice plus term in months, calculated, not stored.
-- **Duplicates:** saving a contract with the same name and comment as an existing one
+- **Duplicates:** saving a contract with the same customer, name and comment as an existing one
   shows a warning with "Save anyway"; the API rejects it with `400` unless
   `allowDuplicate` is `true`.
 - **UI:** main menu "Contracts" with the contract list (filter by customer, active,

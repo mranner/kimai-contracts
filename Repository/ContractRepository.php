@@ -60,7 +60,7 @@ class ContractRepository extends EntityRepository
     }
 
     /**
-     * Other contracts with the same name and comment (trimmed, case-insensitive), if the contract is new or one of both changed.
+     * Other contracts with the same customer, name and comment (trimmed, case-insensitive), if the contract is new or one of them changed.
      *
      * @return array<Contract>
      */
@@ -71,15 +71,21 @@ class ContractRepository extends EntityRepository
         // editing other fields of an existing duplicate needs no confirmation
         if ($contract->getId() !== null) {
             $original = $this->getEntityManager()->getUnitOfWork()->getOriginalEntityData($contract);
-            if ($normalize($original['name'] ?? null) === $normalize($contract->getName()) && $normalize($original['comment'] ?? null) === $normalize($contract->getComment())) {
+            $originalCustomer = $original['customerName'] ?? ($original['customer'] ?? null)?->getName();
+            if ($normalize($original['name'] ?? null) === $normalize($contract->getName())
+                && $normalize($original['comment'] ?? null) === $normalize($contract->getComment())
+                && $normalize($originalCustomer) === $normalize($contract->getCustomerLabel())) {
                 return [];
             }
         }
 
         $qb = $this->createQueryBuilder('c');
         $qb
+            ->leftJoin('c.customer', 'cu')
+            ->andWhere($qb->expr()->eq("LOWER(TRIM(COALESCE(c.customerName, cu.name, '')))", ':customer'))
             ->andWhere($qb->expr()->eq('LOWER(TRIM(c.name))', ':name'))
             ->andWhere($qb->expr()->eq("LOWER(TRIM(COALESCE(c.comment, '')))", ':comment'))
+            ->setParameter('customer', $normalize($contract->getCustomerLabel()))
             ->setParameter('name', $normalize($contract->getName()))
             ->setParameter('comment', $normalize($contract->getComment()))
         ;
