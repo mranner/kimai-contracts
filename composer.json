@@ -1,0 +1,35 @@
+{
+    "name": "mranner/kimai-contracts",
+    "description": "Kimai plugin: recurring customer contracts (hosting, domains, licenses) with purchase prices per license, readable and writable via the API",
+    "homepage": "https://github.com/mranner/kimai-contracts",
+    "type": "kimai-plugin",
+    "version": "1.0.0",
+    "keywords": [
+        "kimai",
+        "kimai-plugin"
+    ],
+    "license": "BSD-2-Clause",
+    "authors": [
+        {
+            "name": "Michael Ranner",
+            "homepage": "https://www.azedo.at"
+        }
+    ],
+    "extra": {
+        "kimai": {
+            "require": 27800,
+            "name": "Contracts"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "KimaiPlugin\\ContractsBundle\\": ""
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3"
+        },
+        "sort-packages": true
+    }
+}

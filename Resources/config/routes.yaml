@@ -1,0 +1,13 @@
+contracts_controllers:
+    resource: '@ContractsBundle/Controller/'
+    type: attribute
+    prefix: /{_locale}
+    requirements:
+        _locale: '%app_locales%'
+    defaults:
+        _locale: '%locale%'
+
+contracts_api:
+    resource: '@ContractsBundle/API/'
+    type: attribute
+    prefix: /api

@@ -1,0 +1,27 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    KimaiPlugin\ContractsBundle\:
+        resource: '../../*'
+        exclude: '../../{Resources,Entity,Migrations,Repository}'
+
+    KimaiPlugin\ContractsBundle\Controller\:
+        resource: '../../Controller'
+        tags: ['controller.service_arguments']
+
+    KimaiPlugin\ContractsBundle\API\:
+        resource: '../../API'
+        tags: ['controller.service_arguments']
+
+    KimaiPlugin\ContractsBundle\Repository\ContractRepository:
+        class: KimaiPlugin\ContractsBundle\Repository\ContractRepository
+        factory: ['@doctrine.orm.entity_manager', getRepository]
+        arguments: ['KimaiPlugin\ContractsBundle\Entity\Contract']
+
+    KimaiPlugin\ContractsBundle\Repository\LicenseRepository:
+        class: KimaiPlugin\ContractsBundle\Repository\LicenseRepository
+        factory: ['@doctrine.orm.entity_manager', getRepository]
+        arguments: ['KimaiPlugin\ContractsBundle\Entity\License']

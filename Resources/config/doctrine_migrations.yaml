@@ -1,0 +1,4 @@
+migrations_paths:
+    'KimaiPlugin\ContractsBundle\Migrations': 'var/plugins/ContractsBundle/Migrations'
+table_storage:
+    table_name: 'bundle_migration_contracts'
