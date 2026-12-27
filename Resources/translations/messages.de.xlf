@@ -26,10 +26,6 @@
         <source>contracts.customer.help</source>
         <target>Optional: Kimai-Kunde verknüpfen, das Textfeld wird mit dessen Namen gefüllt.</target>
       </trans-unit>
-      <trans-unit id="8da8e9b" resname="contracts.customer_required">
-        <source>contracts.customer_required</source>
-        <target>Kimai-Kunde wählen oder Kundennamen eintragen.</target>
-      </trans-unit>
       <trans-unit id="8955fd0" resname="contracts.start">
         <source>contracts.start</source>
         <target>Beginn</target>

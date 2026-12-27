@@ -60,18 +60,28 @@ class ContractRepository extends EntityRepository
     }
 
     /**
-     * Other contracts with the same name and comment (trimmed, case-insensitive).
+     * Other contracts with the same name and comment (trimmed, case-insensitive), if the contract is new or one of both changed.
      *
      * @return array<Contract>
      */
     public function findDuplicates(Contract $contract): array
     {
+        $normalize = fn (?string $value): string => mb_strtolower(trim((string) $value));
+
+        // editing other fields of an existing duplicate needs no confirmation
+        if ($contract->getId() !== null) {
+            $original = $this->getEntityManager()->getUnitOfWork()->getOriginalEntityData($contract);
+            if ($normalize($original['name'] ?? null) === $normalize($contract->getName()) && $normalize($original['comment'] ?? null) === $normalize($contract->getComment())) {
+                return [];
+            }
+        }
+
         $qb = $this->createQueryBuilder('c');
         $qb
             ->andWhere($qb->expr()->eq('LOWER(TRIM(c.name))', ':name'))
             ->andWhere($qb->expr()->eq("LOWER(TRIM(COALESCE(c.comment, '')))", ':comment'))
-            ->setParameter('name', mb_strtolower(trim((string) $contract->getName())))
-            ->setParameter('comment', mb_strtolower(trim((string) $contract->getComment())))
+            ->setParameter('name', $normalize($contract->getName()))
+            ->setParameter('comment', $normalize($contract->getComment()))
         ;
 
         if ($contract->getId() !== null) {

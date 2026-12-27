@@ -26,10 +26,6 @@
         <source>contracts.customer.help</source>
         <target>Optional: link a Kimai customer, the text field is filled with its name.</target>
       </trans-unit>
-      <trans-unit id="8da8e9b" resname="contracts.customer_required">
-        <source>contracts.customer_required</source>
-        <target>Select a customer or enter a customer name.</target>
-      </trans-unit>
       <trans-unit id="8955fd0" resname="contracts.start">
         <source>contracts.start</source>
         <target>Start</target>

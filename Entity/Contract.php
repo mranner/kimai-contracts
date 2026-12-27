@@ -129,10 +129,6 @@ class Contract
     private ?License $license = null;
 
     #[ORM\Column(name: 'created_at', type: Types::DATETIME_MUTABLE, nullable: true)]
-    #[Serializer\Expose]
-    #[Serializer\Groups(['Default'])]
-    #[Serializer\SerializedName('created_at')]
-    #[Serializer\Type("DateTime<'Y-m-d\\TH:i:s'>")]
     private ?\DateTime $createdAt = null;
 
     #[ORM\Column(name: 'external_id', type: Types::STRING, length: 64, nullable: true)]
@@ -152,7 +148,6 @@ class Contract
     {
         if ($this->customer === null && ($this->customerName === null || trim($this->customerName) === '')) {
             $context->buildViolation('contracts.customer_required')
-                ->setTranslationDomain('messages')
                 ->atPath('customerName')
                 ->addViolation();
         }
@@ -334,8 +329,17 @@ class Contract
         return $this->license?->getId();
     }
 
+    /**
+     * Kimai stores date-times in UTC, this returns it in the timezone of the current user.
+     */
+    #[Serializer\VirtualProperty]
+    #[Serializer\SerializedName('created_at')]
+    #[Serializer\Groups(['Default'])]
+    #[Serializer\Type("DateTime<'Y-m-d\\TH:i:s'>")]
     public function getCreatedAt(): ?\DateTime
     {
+        $this->createdAt?->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+
         return $this->createdAt;
     }
 
