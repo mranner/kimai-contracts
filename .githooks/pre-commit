@@ -1,0 +1,33 @@
+#!/bin/sh
+# PHP syntax, XLIFF syntax, translation ids and keys
+
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+git diff --cached --name-only --diff-filter=ACM -- '*.php' | while read -r f; do
+	php -l "$f" >/dev/null
+done
+
+xmllint --noout Resources/translations/*.xlf
+
+python3 - <<'PY'
+import glob, hashlib, re, sys
+errors = []
+keys = {}
+for path in sorted(glob.glob('Resources/translations/*.xlf')):
+    text = open(path, encoding='utf-8').read()
+    domain, lang = path.rsplit('/', 1)[1].split('.')[:2]
+    found = set()
+    for uid, name in re.findall(r'<trans-unit id="([^"]+)" resname="([^"]+)"', text):
+        if uid != hashlib.sha1(name.encode()).hexdigest()[:7]:
+            errors.append(f'{path}: id {uid} does not match {name}')
+        found.add(name)
+    keys.setdefault(domain, {})[lang] = found
+for domain, langs in keys.items():
+    union = set().union(*langs.values())
+    for lang, found in langs.items():
+        for name in sorted(union - found):
+            errors.append(f'{domain}.{lang}.xlf: missing {name}')
+print('\n'.join(errors), file=sys.stderr)
+sys.exit(1 if errors else 0)
+PY

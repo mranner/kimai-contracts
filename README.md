@@ -50,6 +50,16 @@ bin/console kimai:bundle:contracts:install
 `kimai:update` does not run plugin migrations: after updating the plugin, run
 `kimai:bundle:contracts:install` again.
 
+## Development
+
+Enable the pre-commit hook (PHP syntax, XLIFF syntax, translation ids and keys):
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Translation ids are the first 7 characters of the SHA-1 of the key.
+
 ## License
 
 BSD 2-Clause License - see [LICENSE](LICENSE).
