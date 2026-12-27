@@ -36,9 +36,14 @@ class ContractQuery extends BaseQuery implements VisibilityInterface
         'created_at' => 'created_at',
     ];
 
+    public const DUE_OPEN = 'open';
+    public const DUE_THIS_MONTH = 'this_month';
+    public const DUE_NEXT_MONTH = 'next_month';
+
     private ?Customer $customer = null;
     private ?License $license = null;
     private ?\DateTime $dueUntil = null;
+    private ?string $due = null;
     private ?int $termMonths = null;
     private ?string $externalId = null;
 
@@ -50,6 +55,7 @@ class ContractQuery extends BaseQuery implements VisibilityInterface
             'customer' => null,
             'license' => null,
             'dueUntil' => null,
+            'due' => null,
             'termMonths' => null,
             'externalId' => null,
         ]);
@@ -83,6 +89,16 @@ class ContractQuery extends BaseQuery implements VisibilityInterface
     public function setDueUntil(?\DateTime $dueUntil): void
     {
         $this->dueUntil = $dueUntil;
+    }
+
+    public function getDue(): ?string
+    {
+        return $this->due;
+    }
+
+    public function setDue(?string $due): void
+    {
+        $this->due = $due;
     }
 
     public function getTermMonths(): ?int

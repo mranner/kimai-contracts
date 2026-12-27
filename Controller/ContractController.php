@@ -79,6 +79,7 @@ final class ContractController extends AbstractController
         return $this->render('@Contracts/contract/index.html.twig', [
             'page_setup' => $pageSetup,
             'dataTable' => $table,
+            'price_total' => $this->repository->sumPriceForQuery($query),
         ]);
     }
 

@@ -37,3 +37,7 @@
         {{ widgets.table_actions(event.actions) }}
     {% endif %}
 {% endblock %}
+
+{% block datatable_after %}
+    <div class="card-footer text-end">{{ 'contracts.price_total'|trans }}: {{ price_total|money('EUR') }}</div>
+{% endblock %}

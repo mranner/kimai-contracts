@@ -130,6 +130,18 @@ class ContractRepository extends EntityRepository
         return max(0, (int) $qb->getQuery()->getSingleScalarResult());
     }
 
+    public function sumPriceForQuery(ContractQuery $query): float
+    {
+        $qb = $this->getQueryBuilderForQuery($query);
+        $qb
+            ->resetDQLPart('select')
+            ->resetDQLPart('orderBy')
+            ->select('SUM(c.price)')
+        ;
+
+        return (float) $qb->getQuery()->getSingleScalarResult();
+    }
+
     private function getQueryBuilderForQuery(ContractQuery $query): QueryBuilder
     {
         $qb = $this->createQueryBuilder('c');
@@ -165,6 +177,20 @@ class ContractRepository extends EntityRepository
 
         if ($query->getDueUntil() !== null) {
             $qb->andWhere($qb->expr()->lte(self::DUE_DATE, ':dueUntil'))->setParameter('dueUntil', $query->getDueUntil()->format('Y-m-d'));
+        }
+
+        if ($query->getDue() !== null) {
+            $dueBefore = match ($query->getDue()) {
+                ContractQuery::DUE_THIS_MONTH => new \DateTimeImmutable('first day of next month'),
+                ContractQuery::DUE_NEXT_MONTH => new \DateTimeImmutable('first day of +2 months'),
+                default => new \DateTimeImmutable('today'),
+            };
+            // contracts without a last invoice have no due date, but are open if they have a price
+            $qb->andWhere($qb->expr()->orX(
+                $qb->expr()->lt(self::DUE_DATE, ':dueBefore'),
+                $qb->expr()->andX($qb->expr()->isNull('c.lastInvoiceDate'), $qb->expr()->gt('c.price', 0))
+            ))->setParameter('dueBefore', $dueBefore->format('Y-m-d'));
+            $qb->addOrderBy('dueDate', 'ASC');
         }
 
         $helper = new SearchHelper(new SearchConfiguration(['c.name', 'c.comment', 'c.customerName', 'cu.name']));

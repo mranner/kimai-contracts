@@ -62,6 +62,26 @@
         <source>contracts.due_date</source>
         <target>Fällig</target>
       </trans-unit>
+      <trans-unit id="b8295c4" resname="contracts.due">
+        <source>contracts.due</source>
+        <target>Fälligkeit</target>
+      </trans-unit>
+      <trans-unit id="200df86" resname="contracts.due_open">
+        <source>contracts.due_open</source>
+        <target>Offen</target>
+      </trans-unit>
+      <trans-unit id="bc3fa47" resname="contracts.due_this_month">
+        <source>contracts.due_this_month</source>
+        <target>Fällig diesen Monat</target>
+      </trans-unit>
+      <trans-unit id="5000035" resname="contracts.due_next_month">
+        <source>contracts.due_next_month</source>
+        <target>Fällig nächsten Monat</target>
+      </trans-unit>
+      <trans-unit id="f58ac0f" resname="contracts.price_total">
+        <source>contracts.price_total</source>
+        <target>Summe</target>
+      </trans-unit>
       <trans-unit id="77f55ce" resname="contracts.due_until">
         <source>contracts.due_until</source>
         <target>Fällig bis</target>

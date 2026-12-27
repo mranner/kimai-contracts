@@ -17,6 +17,7 @@ use KimaiPlugin\ContractsBundle\Entity\License;
 use KimaiPlugin\ContractsBundle\Repository\Query\ContractQuery;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -32,6 +33,15 @@ final class ContractToolbarForm extends AbstractType
             'required' => false,
         ]);
         $this->addVisibilityChoice($builder, 'contracts.visible');
+        $builder->add('due', ChoiceType::class, [
+            'label' => 'contracts.due',
+            'required' => false,
+            'choices' => [
+                'contracts.due_open' => ContractQuery::DUE_OPEN,
+                'contracts.due_this_month' => ContractQuery::DUE_THIS_MONTH,
+                'contracts.due_next_month' => ContractQuery::DUE_NEXT_MONTH,
+            ],
+        ]);
         $builder->add('dueUntil', DatePickerType::class, [
             'label' => 'contracts.due_until',
             'required' => false,
